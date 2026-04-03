@@ -1,0 +1,128 @@
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+.negro { background-color: #050505; display: flex; justify-content: center; align-items: center; }
+
+.rosa-encaje { 
+    background: radial-gradient(circle, #fff0f5 0%, #fce4ec 100%);
+    background-image: radial-gradient(#f8bbd0 1.5px, transparent 1.5px);
+    background-size: 25px 25px;
+    display: flex; justify-content: center; align-items: center;
+}
+
+/* LLUVIA Y FAROL */
+.gota { position: absolute; background-color: rgba(255, 255, 255, 0.2); width: 1px; height: 15px; top: -20px; animation: caer linear infinite; }
+@keyframes caer { to { transform: translateY(100vh); } }
+#conos-luz { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; z-index: 5; display: none; }
+.luz-farol { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 500px; height: 800px; background: radial-gradient(circle at top, rgba(255, 230, 150, 0.3) 0%, transparent 70%); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+#texto-dorado { font-family: 'Dancing Script', cursive; color: #d4af37; font-size: 4rem; text-align: center; opacity: 0; transition: opacity 1.5s; z-index: 10; }
+
+/* LIBRO BLOQUEADO (900x550) */
+.escena-3d { width: 900px; height: 550px; perspective: 2000px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+.libro { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.tapa-marmoleada { width: 450px; height: 100%; background: #5d4037; border-radius: 5px 15px 15px 5px; margin: 0 auto; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 10px 10px 30px rgba(0,0,0,0.5); }
+.tapa-marmoleada img { width: 70%; border-radius: 5px; }
+
+.hojas-abiertas { width: 900px; height: 550px; display: flex; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+.pagina { flex: 1; height: 100%; background: #d7bc95; background-image: url('https://www.transparenttextures.com/patterns/paper.png'); border: 1px solid #c2b280; padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-sizing: border-box; }
+.pagina.izquierda { border-radius: 15px 0 0 15px; border-right: 2px solid rgba(0,0,0,0.2); }
+.pagina.derecha { border-radius: 0 15px 15px 0; position: relative; }
+
+#contenido-libro { font-family: 'Special Elite', cursive; font-size: 1rem; color: #2e1e1a; text-align: center; line-height: 1.4; }
+#contenedor-foto img { max-width: 90%; max-height: 85%; border: 8px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.flecha-sig { position: absolute; bottom: 20px; right: 30px; font-size: 40px; color: #5d4037; cursor: pointer; }
+
+/* MOÑITO Y REINICIAR */
+#boton-musica { position: fixed; bottom: 20px; right: 20px; background: #f48fb1; padding: 10px 15px; border-radius: 50px; cursor: pointer; display: flex; align-items: center; z-index: 200; color: white; font-family: 'Special Elite'; font-size: 12px; }
+#btn-reiniciar { position: fixed; bottom: 20px; left: 20px; background: rgba(93, 64, 55, 0.1); color: #5d4037; padding: 8px 15px; border-radius: 20px; font-family: 'Special Elite'; font-size: 12px; cursor: pointer; border: 1px solid #5d4037; z-index: 200; }
+
+/* CARTA HONGO */
+.overlay-hongo { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 300; }
+.carta-hongo { background: #fff9f0; border: 5px solid #d32f2f; border-radius: 20px; padding: 30px; width: 320px; text-align: center; font-family: 'Special Elite'; position: relative; }
+.btn-cerrar { margin-top: 15px; background: #d32f2f; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer; }
+#honguito-final { font-size: 60px; cursor: pointer; animation: latido 1.5s infinite; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+/* Contenedor fijo para que nada se desborde */
+#contenedor-foto {
+    width: 100%;
+    height: 400px; /* Altura ideal para que quepa en la hoja */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+/* Ajuste universal para fotos y videos dentro del libro */
+#contenedor-foto img, 
+#contenedor-foto video {
+    max-width: 90%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Ajusta la imagen al cuadro sin deformarla */
+    border: 6px solid #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border-radius: 5px;
+}
+
+/* Ajuste específico para la portada cerrada */
+.tapa-marmoleada {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box; /* Para que el padding no agrande la tapa */
+}
+
+.tapa-marmoleada video {
+    width: 80% !important;   /* Controla el ancho (bájalo a 70% si sigue grande) */
+    height: auto;
+    max-height: 250px;       /* LIMITA LA ALTURA para que no empuje el texto */
+    object-fit: cover;       /* Corta un poco los bordes para que se vea estético */
+    border-radius: 10px;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* El texto de "Tócame para abrir" */
+.tapa-marmoleada p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+/* Estilo del botón del moñito */
+#boton-musica {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 70px;
+    height: 70px;
+    background-color: #fff0f5; /* Rosa muy clarito */
+    border: 3px solid #ff69b4; /* Rosa fuerte */
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10000; /* Para que esté por encima de todo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+#boton-musica:hover {
+    transform: scale(1.1) rotate(10deg); /* Se mueve un poquito al pasar el mouse */
+}
+
+#icono-monito {
+    font-size: 28px;
+    line-height: 1;
+}
+
+#txt-musica {
+    margin: 0;
+    font-size: 10px;
+    font-weight: bold;
+    color: #ff69b4;
+    text-transform: uppercase;
+}

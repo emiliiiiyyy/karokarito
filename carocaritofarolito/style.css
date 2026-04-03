@@ -1,0 +1,23 @@
+.error-flotante {
+    position: fixed;
+    background: #f00;
+    color: #fff;
+    padding: 5px 10px;
+    border: 2px solid #fff;
+    font-family: monospace;
+    font-weight: bold;
+    z-index: 100000;
+    pointer-events: none;
+    box-shadow: 4px 4px 0 #000;
+    animation: vibrar 0.1s infinite;
+}
+
+@keyframes vibrar {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(2px, 2px); }
+    100% { transform: translate(0,0); }
+}
+
+#btn-si {
+    transition: all 0.1s ease;
+}

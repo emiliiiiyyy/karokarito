@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Karito 3D</title>
+    <link rel="stylesheet" href="style2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body class="negro" onclick="manejarClicks()">
+
+    <div id="escena-lluvia">
+        <div id="conos-luz"><div class="luz-farol"></div></div>
+        <h1 id="texto-dorado">karito farolito, <br> luz en todo momento</h1>
+    </div>
+
+    <div id="escena-libro" style="display:none;">
+        <div class="marco-encaje"></div>
+        <div class="escena-3d">
+            <div id="libro-contenedor" class="libro">
+                
+                <div id="portada" class="tapa-marmoleada" onclick="abrirLibro(event)">
+    <div style="text-align: center; width: 100%;">
+        <video width="85%" autoplay loop muted playsinline style="border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.3);">
+            <source src="video_libro.mp4" type="video/mp4">
+        </video>
+        <p style="font-family: 'Dancing Script', cursive; color: #fff; margin-top: 15px; font-size: 1.3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            Tócame para abrir ✨
+        </p>
+    </div>
+</div>
+                
+                <div id="paginas-abiertas" class="hojas-abiertas" style="display:none;">
+                    <div class="pagina izquierda">
+                        <div id="contenido-libro"></div>
+                    </div>
+                    <div class="pagina derecha">
+                        <div id="contenedor-foto"></div>
+                        <div class="flecha-sig" onclick="siguientePagina(event)">➔</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="boton-musica" onclick="toggleMusica(event)">
+            <span id="icono-monito">🎀</span>
+            <p id="txt-musica">Música</p>
+        </div>
+
+        <div id="btn-reiniciar" onclick="reiniciarTodo(event)" style="display:none;">
+            <span>↺</span> Volver al inicio
+        </div>
+
+        <div id="modal-hongo" class="overlay-hongo" onclick="cerrarCarta()">
+            <div class="carta-hongo" onclick="event.stopPropagation()">
+                <div class="decoracion-hongo">🍄✨</div>
+                <p>Gracias micelio por conectarme con karol y saber que no solo fue por casualidad, y gracias carol por ser tan buena zapeando hongos, tekiero 💕</p>
+                <button onclick="cerrarCarta()" class="btn-cerrar">Cerrar</button>
+            </div>
+        </div>
+        
+        <audio id="musica-libro" loop><source src="cancion.mp4" type="audio/mpeg"></audio>
+        <p id="footer-libro" style="display:none; position: fixed; bottom: 20px; right: 80px; font-style: italic; color: #888;">continuara...</p>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>
